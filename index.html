@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3f">
+<title>HARI EXAM PORTAL</title>
+<style>
+:root{--navy:#101b3f;--blue:#3157d5;--ink:#17213b;--muted:#68738c;--line:#e4e9f3;--bg:#f3f6fc;--green:#168653;--red:#c53b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali","Nirmala UI",sans-serif}
+header{background:linear-gradient(120deg,#101b3f,#263f8c);color:white;padding:24px 16px 28px}
+.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:clamp(23px,5vw,34px);font-weight:850;letter-spacing:.5px}.sub{opacity:.82;font-size:13px;margin-top:5px}
+.pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 12px;font-size:12px;white-space:nowrap}
+main{max-width:980px;margin:24px auto;padding:0 14px 40px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #1b2c5510;margin-bottom:16px}
+h1,h2,h3,p{margin-top:0}h2{font-size:21px;margin-bottom:10px}p{line-height:1.65;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#f5f7fc;border-radius:12px;padding:13px;text-align:center}.stat b{display:block;font-size:20px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;transition:.18s}
+button:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.secondary{background:#edf1fb;color:#243b83}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:12px;color:var(--muted);margin-top:12px}
+.hidden{display:none!important}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timer{font-weight:800;color:#9b4a00;background:#fff3df;padding:8px 12px;border-radius:10px}
+.progress{height:8px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#3157d5,#6e8bff);transition:width .2s}
+.qmeta{color:var(--muted);font-size:13px}.question{font-size:19px;font-weight:750;line-height:1.6;margin:16px 0}
+.options{display:grid;gap:10px}.option{width:100%;text-align:left;background:#f7f9fd;border:1.5px solid #e3e8f2;color:var(--ink);padding:14px;display:flex;gap:12px;align-items:flex-start}
+.option .letter{background:#e7ecf8;color:#29418d;border-radius:8px;min-width:27px;height:27px;display:grid;place-items:center;font-weight:800}
+.option.selected{border-color:var(--blue);background:#edf2ff}.option.correct{border-color:var(--green);background:#eaf8f0}.option.wrong{border-color:var(--red);background:#fff0f1}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;margin-top:12px}.navbtn{padding:8px 0;background:#edf0f7;color:#536078;border-radius:9px}.navbtn.done{background:#dce6ff;color:#2444a8}.navbtn.current{outline:2px solid var(--blue);background:#fff}
+.resultnum{font-size:44px;font-weight:900;color:var(--navy)}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.resultbox{background:#f5f7fc;padding:13px;border-radius:12px;text-align:center}.resultbox b{display:block;font-size:22px}
+.reviewitem{padding:15px 0;border-top:1px solid var(--line)}.reviewitem p{margin:6px 0}.tag{font-size:11px;font-weight:800;border-radius:20px;padding:4px 8px}.good{background:#e6f6ed;color:var(--green)}.bad{background:#fff0f1;color:var(--red)}
+footer{text-align:center;color:#8791a7;font-size:12px;padding:8px 0 25px}
+@media(max-width:600px){header{padding:20px 14px}.pill{display:none}.panel{padding:17px}.stats{gap:7px}.stat{padding:10px 5px}.question{font-size:17px}.resultgrid{gap:6px}.resultbox{padding:10px 4px}}
+
+/* Premium 3D exam interface */
+#exam.panel{background:linear-gradient(145deg,#ffffff,#edf2fc);border:1px solid #dce4f4;box-shadow:12px 14px 30px #1b2c5520,-7px -7px 18px #ffffff;transform:perspective(1100px) rotateX(.35deg)}
+#question{background:linear-gradient(145deg,#243d83,#142653);color:#fff;padding:22px 20px;border-radius:18px;border:1px solid #4964b2;box-shadow:0 8px 0 #0d1939,0 14px 24px #14265335;transform:translateY(-2px);text-shadow:0 1px 1px #0003}
+.options{perspective:900px}
+.option{position:relative;border:1px solid #dce3f1;border-radius:15px;background:linear-gradient(145deg,#fff,#edf1f9);box-shadow:0 5px 0 #d8dfed,0 8px 14px #24385d12;transform:translateY(-2px);transition:transform .16s,box-shadow .16s,background .16s,border-color .16s}
+.option:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 7px 0 #d8dfed,0 12px 18px #24385d20}
+.option:active{transform:translateY(2px);box-shadow:0 1px 0 #d8dfed}
+.option .letter{border-radius:50%;width:32px;height:32px;min-width:32px;background:linear-gradient(145deg,#fff,#dfe6f6);box-shadow:0 3px 0 #c9d2e5;color:#29418d}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:linear-gradient(145deg,#e9fff1,#c9f4d9)!important;border:1px solid #54b87d!important;box-shadow:0 5px 0 #65b989,0 9px 18px #16865320!important;color:#075b32}
+.option.correct .letter{background:#168653;color:#fff;box-shadow:0 3px 0 #0b633b}
+.option.wrong{background:linear-gradient(145deg,#fff0f0,#ffd6da)!important;border:1px solid #e37b84!important;box-shadow:0 5px 0 #d8757e,0 9px 18px #c53b4b20!important;color:#8d1e2a}
+.option.wrong .letter{background:#c53b4b;color:#fff;box-shadow:0 3px 0 #922b37}
+.feedback{margin-top:16px;padding:13px 15px;border-radius:13px;font-weight:750;box-shadow:0 4px 0 #d9e0ed}
+.feedback.right{background:linear-gradient(145deg,#e9fff1,#d1f5df);border:1px solid #8bd1a7;color:#08713d}
+.feedback.wrong{background:linear-gradient(145deg,#fff0f1,#ffe0e3);border:1px solid #e9a0a7;color:#a32130}
+.navgrid{grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:10px}
+.navbtn{width:38px;height:38px;padding:0;justify-self:center;border-radius:50%;background:linear-gradient(145deg,#fff,#e3e9f5);color:#4c5c7c;box-shadow:0 4px 0 #cbd4e5,0 6px 10px #24385d12;border:1px solid #dce3f0;font-weight:800}
+.navbtn.done{background:linear-gradient(145deg,#dce8ff,#b9ccff);color:#1c3c9a;box-shadow:0 4px 0 #8da8ed}
+.navbtn.current{outline:3px solid #3157d555;background:linear-gradient(145deg,#fff,#dfe7ff);color:#203e9b}
+#counter{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;padding:8px 13px;background:linear-gradient(145deg,#fff,#e5ebf7);box-shadow:0 4px 0 #d1d9e8;color:#1c2c5c}
+#progress{border-radius:30px}
+@media(max-width:600px){#question{padding:17px;border-radius:15px}.option{padding:12px}.navgrid{gap:8px}}
+
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">HARI EXAM PORTAL</div><div class="sub">NBU • 1st Semester • Bengali DSC-1 • Mock Test</div></div><div class="pill">BANGDSC101</div></div></header>
+<main>
+<section id="home" class="panel">
+<h2>স্বাগতম HARI EXAM PORTAL-এ</h2>
+<p>উত্তরবঙ্গ বিশ্ববিদ্যালয়ের প্রথম সেমিস্টারের বাংলা DSC-1 সিলেবাসের বিষয়গুলির উপর তৈরি অনুশীলনী MCQ পরীক্ষা। প্রতিটি প্রশ্ন ও চারটি বিকল্প বাংলা ভাষায় দেওয়া হয়েছে। পরীক্ষা শেষে আপনার ফলাফল ও সঠিক উত্তর পর্যালোচনা করতে পারবেন।</p>
+<div class="stats">
+<div class="stat"><b id="totalCount">৫০</b><span>মোট প্রশ্ন</span></div>
+<div class="stat"><b>সময়সীমা নেই</b><span>সময়সীমা নেই</span></div>
+<div class="stat"><b>১ নম্বর</b><span>প্রতি প্রশ্ন</span></div>
+</div>
+<p><b>পরীক্ষার নিয়ম:</b> প্রতিটি প্রশ্নের একটি সঠিক উত্তর নির্বাচন করুন। কোনো প্রশ্ন ফাঁকা রাখতে পারেন। এখানে কোনো টাইমার বা সময়সীমা নেই। নতুনবার পরীক্ষা শুরু করলে প্রশ্নের ক্রম ও বিকল্পের ক্রম নতুনভাবে সাজানো হবে।</p>
+<div class="actions"><button class="primary" onclick="startExam()">পরীক্ষা শুরু করুন</button><button class="secondary" onclick="showTopics()">সিলেবাস দেখুন</button></div>
+<div id="topics" class="note hidden">গদ্য/প্রবন্ধ • কাব্য • নাটক • উপন্যাস • ছোটগল্প। প্রশ্নগুলি সিলেবাসে উল্লিখিত লেখক ও সাহিত্যবিষয়ক সাধারণ তথ্যের ভিত্তিতে অনুশীলনের জন্য তৈরি।</div>
+<div class="note">এটি অনুশীলনী মক টেস্ট; বিশ্ববিদ্যালয়ের অফিসিয়াল প্রশ্নপত্র নয়।</div>
+</section>
+
+<section id="exam" class="panel hidden">
+<div class="topline"><div><b id="counter">প্রশ্ন ১ / ৫০</b><div class="qmeta" id="category"></div></div></div>
+<div class="progress"><div class="bar" id="progress"></div></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="actions" style="margin-top:18px;justify-content:space-between">
+<button class="ghost" id="prevBtn" onclick="move(-1)">← আগের প্রশ্ন</button>
+<button class="secondary" id="nextBtn" onclick="move(1)">পরের প্রশ্ন →</button>
+<button class="primary" id="finishBtn" onclick="finishExam()">পরীক্ষা জমা দিন</button>
+</div>
+<div class="note">প্রশ্নে যেতে নিচের নম্বরগুলিতে চাপ দিন।</div>
+<div class="navgrid" id="navgrid"></div>
+</section>
+
+<section id="result" class="panel hidden">
+<h2>আপনার পরীক্ষার ফলাফল</h2><div class="resultnum" id="score">০ / ৫০</div>
+<div id="remark" class="qmeta"></div>
+<div class="resultgrid">
+<div class="resultbox"><b id="correct">০</b><span>সঠিক</span></div>
+<div class="resultbox"><b id="wrong">০</b><span>ভুল</span></div>
+<div class="resultbox"><b id="unanswered">০</b><span>উত্তর দেননি</span></div>
+</div>
+<div class="actions"><button class="primary" onclick="restartExam()">আবার পরীক্ষা দিন (নতুন প্রশ্নক্রম)</button><button class="secondary" onclick="toggleReview()">উত্তর পর্যালোচনা</button><button class="ghost" onclick="goHome()">হোমে ফিরুন</button></div>
+<div id="review" class="hidden" style="margin-top:18px"><h3>উত্তর পর্যালোচনা</h3><div id="reviewList"></div></div>
+</section>
+</main>
+<footer>HARI EXAM PORTAL • Created for personal study and practice</footer>
+<script>
+const bank = [
+["গদ্য / প্রবন্ধ","ফোর্ট উইলিয়াম কলেজ কত সালে প্রতিষ্ঠিত হয়?","১৮০০ খ্রিস্টাব্দ","১৭৭২ খ্রিস্টাব্দ","১৮১৮ খ্রিস্টাব্দ","১৮৩৫ খ্রিস্টাব্দ",0],
+["গদ্য / প্রবন্ধ","ফোর্ট উইলিয়াম কলেজ কোথায় প্রতিষ্ঠিত হয়?","কলকাতা","ঢাকা","মুর্শিদাবাদ","শান্তিনিকেতন",0],
+["গদ্য / প্রবন্ধ","ফোর্ট উইলিয়াম কলেজ প্রতিষ্ঠার সঙ্গে কোন গভর্নর-জেনারেলের নাম যুক্ত?","লর্ড ওয়েলেসলি","লর্ড কার্জন","লর্ড ডালহৌসি","লর্ড রিপন",0],
+["গদ্য / প্রবন্ধ","বাংলা গদ্যের বিকাশে ফোর্ট উইলিয়াম কলেজের প্রধান ভূমিকা কী ছিল?","পাঠ্যপুস্তক রচনা ও গদ্যচর্চায় উৎসাহ","বাংলা নাট্যশালা নির্মাণ","চলচ্চিত্র নির্মাণ","সংস্কৃত ব্যাকরণ বিলোপ",0],
+["গদ্য / প্রবন্ধ","রাজা রামমোহন রায় কোন আন্দোলনের সঙ্গে বিশেষভাবে যুক্ত?","ব্রাহ্মসমাজ","স্বদেশি আন্দোলন","নীল বিদ্রোহ","তেভাগা আন্দোলন",0],
+["গদ্য / প্রবন্ধ","ব্রাহ্মসমাজ প্রতিষ্ঠিত হয় কত সালে?","১৮২৮","১৮৫৭","১৮৭২","১৯০৫",0],
+["গদ্য / প্রবন্ধ","রাজা রামমোহন রায় কোন কুপ্রথা রদের আন্দোলনে গুরুত্বপূর্ণ ভূমিকা নেন?","সতীদাহ প্রথা","বাল্যবিবাহ","পণপ্রথা","জাতিভেদ",0],
+["গদ্য / প্রবন্ধ","সতীদাহ প্রথা আইন করে নিষিদ্ধ হয় কোন সালে?","১৮২৯","১৮১৩","১৮৫৬","১৮৭২",0],
+["গদ্য / প্রবন্ধ","ঈশ্বরচন্দ্র বিদ্যাসাগরের জন্মস্থান কোথায়?","বীরসিংহ","জোড়াসাঁকো","কাঁঠালপাড়া","দেবানন্দপুর",0],
+["গদ্য / প্রবন্ধ","ঈশ্বরচন্দ্র বিদ্যাসাগরের জন্মসাল কত?","১৮২০","১৮১৮","১৮৩৮","১৮৫০",0],
+["গদ্য / প্রবন্ধ","বাংলা গদ্যের বিকাশে বিদ্যাসাগরের বিশেষ অবদান কী?","গদ্যকে সুসংবদ্ধ ও প্রাঞ্জল রূপ দেওয়া","প্রথম বাংলা উপন্যাস লেখা","প্রথম বাংলা সংবাদপত্র প্রকাশ","প্রথম বাংলা চলচ্চিত্র নির্মাণ",0],
+["গদ্য / প্রবন্ধ","'বর্ণপরিচয়' গ্রন্থের রচয়িতা কে?","ঈশ্বরচন্দ্র বিদ্যাসাগর","রামমোহন রায়","বঙ্কিমচন্দ্র","প্রমথ চৌধুরী",0],
+["গদ্য / প্রবন্ধ","বিধবা বিবাহ প্রচলনের আন্দোলনে প্রধান ভূমিকা নেন কে?","ঈশ্বরচন্দ্র বিদ্যাসাগর","মাইকেল মধুসূদন দত্ত","দীনবন্ধু মিত্র","জীবনানন্দ দাশ",0],
+["গদ্য / প্রবন্ধ","বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের জন্মসাল কত?","১৮৩৮","১৮২০","১৮৫৮","১৮৯৯",0],
+["গদ্য / প্রবন্ধ","বঙ্কিমচন্দ্রের প্রথম বাংলা উপন্যাস কোনটি?","দুর্গেশনন্দিনী","আনন্দমঠ","কপালকুণ্ডলা","বিষবৃক্ষ",0],
+["গদ্য / প্রবন্ধ","'বঙ্গদর্শন' পত্রিকার সঙ্গে কার নাম বিশেষভাবে যুক্ত?","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","প্রমথ চৌধুরী","বিদ্যাসাগর",0],
+["গদ্য / প্রবন্ধ","প্রমথ চৌধুরী কোন ছদ্মনামে লিখতেন?","বীরবল","পরশুরাম","ভানুসিংহ","কমলাকান্ত",0],
+["গদ্য / প্রবন্ধ","'সবুজপত্র' পত্রিকার সম্পাদক কে ছিলেন?","প্রমথ চৌধুরী","বঙ্কিমচন্দ্র","ঈশ্বরচন্দ্র গুপ্ত","দীনবন্ধু মিত্র",0],
+["কাব্য","ঈশ্বরচন্দ্র গুপ্ত কোন সময়ের কবি হিসেবে পরিচিত?","উনিশ শতকের কবি","মধ্যযুগের কবি","আধুনিক যুগের শেষপর্বের কবি","প্রাচীন যুগের কবি",0],
+["কাব্য","মাইকেল মধুসূদন দত্ত বাংলা সাহিত্যে কোন কাব্যরীতির প্রবর্তনে বিশেষ কৃতিত্বের অধিকারী?","অমিত্রাক্ষর ছন্দ","পয়ার ছন্দ","ত্রিপদী ছন্দ","সনেটের সম্পূর্ণ বিলোপ",0],
+["কাব্য","'মেঘনাদবধ কাব্য'-এর রচয়িতা কে?","মাইকেল মধুসূদন দত্ত","বিহারীলাল চক্রবর্তী","রবীন্দ্রনাথ ঠাকুর","নজরুল ইসলাম",0],
+["কাব্য","মাইকেল মধুসূদন দত্তের জন্মস্থান কোথায়?","সাগরদাঁড়ি","বীরসিংহ","জোড়াসাঁকো","কাঁঠালপাড়া",0],
+["কাব্য","বিহারীলাল চক্রবর্তীকে সাধারণত কী নামে অভিহিত করা হয়?","ভোরের পাখি","বিদ্রোহী কবি","বিশ্বকবি","কথাসাহিত্যিক",0],
+["কাব্য","রবীন্দ্রনাথ ঠাকুরের 'মানসী' কাব্যগ্রন্থ প্রথম প্রকাশিত হয় কোন সালে?","১৮৯০","১৮৮১","১৯০১","১৯১৩",0],
+["কাব্য","'সোনার তরী' কাব্যগ্রন্থের রচয়িতা কে?","রবীন্দ্রনাথ ঠাকুর","নজরুল ইসলাম","জীবনানন্দ দাশ","মধুসূদন দত্ত",0],
+["কাব্য","রবীন্দ্রনাথ ঠাকুর কোন সালে নোবেল পুরস্কার পান?","১৯১৩","১৯০৫","১৯২১","১৯৪১",0],
+["কাব্য","রবীন্দ্রনাথ ঠাকুর কোন গ্রন্থের জন্য নোবেল পুরস্কার পান?","গীতাঞ্জলি","মানসী","সোনার তরী","বলাকা",0],
+["কাব্য","কাজী নজরুল ইসলাম কোন নামে পরিচিত?","বিদ্রোহী কবি","পল্লিকবি","ভোরের পাখি","কথাশিল্পী",0],
+["কাব্য","'বিদ্রোহী' কবিতার রচয়িতা কে?","কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জীবনানন্দ দাশ","ঈশ্বরচন্দ্র গুপ্ত",0],
+["কাব্য","কাজী নজরুল ইসলামের জন্মস্থান কোথায়?","চুরুলিয়া","সাগরদাঁড়ি","বীরসিংহ","দেবানন্দপুর",0],
+["কাব্য","জীবনানন্দ দাশের জন্মসাল কত?","১৮৯৯","১৮৬১","১৮৯৮","১৯০১",0],
+["কাব্য","'রূপসী বাংলা' কাব্যগ্রন্থের কবি কে?","জীবনানন্দ দাশ","নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","বিহারীলাল চক্রবর্তী",0],
+["কাব্য","জীবনানন্দ দাশের কবিতায় কোন প্রকৃতি বিশেষভাবে প্রতিফলিত?","বাংলার প্রকৃতি","মরুভূমির প্রকৃতি","মেরু অঞ্চলের প্রকৃতি","শুধু নগরজীবন",0],
+["নাটক","বাংলা সাহিত্যে 'শর্মিষ্ঠা' নাটকের রচয়িতা কে?","মাইকেল মধুসূদন দত্ত","দীনবন্ধু মিত্র","গিরিশচন্দ্র ঘোষ","দ্বিজেন্দ্রলাল রায়",0],
+["নাটক","'নীলদর্পণ' নাটকের রচয়িতা কে?","দীনবন্ধু মিত্র","মাইকেল মধুসূদন দত্ত","রবীন্দ্রনাথ ঠাকুর","গিরিশচন্দ্র ঘোষ",0],
+["নাটক","'নীলদর্পণ' নাটকে কোন বিষয় তুলে ধরা হয়েছে?","নীলকরদের অত্যাচার","সন্ন্যাসী বিদ্রোহ","পলাশির যুদ্ধ","স্বদেশি আন্দোলন",0],
+["নাটক","গিরিশচন্দ্র ঘোষ বাংলা নাট্যজগতে কী হিসেবে পরিচিত?","নাট্যকার ও অভিনেতা","শুধু ঔপন্যাসিক","শুধু প্রাবন্ধিক","শুধু কবি",0],
+["নাটক","দ্বিজেন্দ্রলাল রায়ের ঐতিহাসিক নাটকের একটি বৈশিষ্ট্য কী?","ইতিহাসনির্ভর কাহিনি","শুধু পৌরাণিক কাহিনি","বৈজ্ঞানিক কল্পকাহিনি","শুধু গ্রামীণ হাস্যরস",0],
+["নাটক","'মেবার পতন' নাটকের রচয়িতা কে?","দ্বিজেন্দ্রলাল রায়","দীনবন্ধু মিত্র","গিরিশচন্দ্র ঘোষ","মধুসূদন দত্ত",0],
+["উপন্যাস","'আনন্দমঠ' উপন্যাসের রচয়িতা কে?","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","বিভূতিভূষণ বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'বিষবৃক্ষ' উপন্যাসটি কার লেখা?","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়",0],
+["উপন্যাস","'চোখের বালি' উপন্যাসের রচয়িতা কে?","রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'শেষের কবিতা' কার রচনা?","রবীন্দ্রনাথ ঠাকুর","মানিক বন্দ্যোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","বঙ্কিমচন্দ্র",0],
+["উপন্যাস","'দেবদাস' উপন্যাসের রচয়িতা কে?","শরৎচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'পথের পাঁচালী' উপন্যাসের লেখক কে?","বিভূতিভূষণ বন্দ্যোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়",0],
+["উপন্যাস","'গণদেবতা' উপন্যাসের রচয়িতা কে?","তারাশঙ্কর বন্দ্যোপাধ্যায়","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","মানিক বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'পদ্মা নদীর মাঝি' উপন্যাসের রচয়িতা কে?","মানিক বন্দ্যোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়",0],
+["ছোটগল্প","বাংলা ছোটগল্পের বিকাশে রবীন্দ্রনাথ ঠাকুরের অবদান কেমন?","অত্যন্ত গুরুত্বপূর্ণ","নগণ্য","শুধু অনুবাদে সীমাবদ্ধ","শুধু নাটকে সীমাবদ্ধ",0],
+["ছোটগল্প","পরশুরাম কার ছদ্মনাম?","রাজশেখর বসু","বলাইচাঁদ মুখোপাধ্যায়","প্রেমেন্দ্র মিত্র","সুকুমার রায়",0],
+["ছোটগল্প","বনফুল কার ছদ্মনাম?","বলাইচাঁদ মুখোপাধ্যায়","রাজশেখর বসু","প্রেমেন্দ্র মিত্র","তারাশঙ্কর বন্দ্যোপাধ্যায়",0],
+["ছোটগল্প","প্রেমেন্দ্র মিত্র বাংলা সাহিত্যের কোন কোন শাখায় পরিচিত?","কবিতা ও কথাসাহিত্য","শুধু নাটক","শুধু প্রবন্ধ","শুধু ব্যাকরণ",0]
+,
+["গদ্য / প্রবন্ধ","ঈশ্বরচন্দ্র বিদ্যাসাগরের আত্মজীবনীমূলক রচনার নাম কী?","আত্মচরিত","জীবনস্মৃতি","আমার কথা","বাল্যস্মৃতি",0],
+["গদ্য / প্রবন্ধ","রাজা রামমোহন রায়ের ফারসি ভাষায় প্রকাশিত পত্রিকার নাম কী?","মিরাত-উল-আখবার","সমাচার দর্পণ","সংবাদ প্রভাকর","তত্ত্ববোধিনী পত্রিকা",0],
+["গদ্য / প্রবন্ধ","বঙ্কিমচন্দ্র চট্টোপাধ্যায়ের উপাধি কী ছিল?","সাহিত্যসম্রাট","কবিগুরু","বিদ্রোহী কবি","দেশবন্ধু",0],
+["গদ্য / প্রবন্ধ","প্রমথ চৌধুরী বাংলা গদ্যে কোন রীতির প্রসারে বিশেষ ভূমিকা নেন?","চলিত ভাষারীতি","শুধু সাধুভাষা","প্রাচীন বাংলা","সংস্কৃত গদ্য",0],
+["গদ্য / প্রবন্ধ","'কমলাকান্তের দপ্তর' কার রচনা?","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","রামমোহন রায়","বিদ্যাসাগর","প্রমথ চৌধুরী",0],
+["কাব্য","মাইকেল মধুসূদন দত্তের 'বীরাঙ্গনা' কী ধরনের কাব্য?","পত্রকাব্য","মহাকাব্য","গীতিকাব্য","শিশুকাব্য",0],
+["কাব্য","'তিলোত্তমাসম্ভব কাব্য' কার রচনা?","মাইকেল মধুসূদন দত্ত","রবীন্দ্রনাথ ঠাকুর","নজরুল ইসলাম","জীবনানন্দ দাশ",0],
+["কাব্য","রবীন্দ্রনাথ ঠাকুরের জন্মদিন কোন তারিখে পালিত হয়?","২৫ বৈশাখ","১ বৈশাখ","২২ শ্রাবণ","১২ ফাল্গুন",0],
+["কাব্য","রবীন্দ্রনাথ ঠাকুরের পিতার নাম কী?","দেবেন্দ্রনাথ ঠাকুর","দ্বারকানাথ ঠাকুর","জ্যোতিরিন্দ্রনাথ ঠাকুর","সত্যেন্দ্রনাথ ঠাকুর",0],
+["কাব্য","কাজী নজরুল ইসলামের 'অগ্নিবীণা' কী?","কাব্যগ্রন্থ","উপন্যাস","নাটক","প্রবন্ধগ্রন্থ",0],
+["কাব্য","কাজী নজরুল ইসলামের 'সাম্যবাদী' কবিতায় কোন ভাবটি প্রধান?","সাম্য ও মানবমৈত্রী","প্রকৃতিপূজা","রাজদরবারের বর্ণনা","শুধু ব্যক্তিগত প্রেম",0],
+["কাব্য","জীবনানন্দ দাশের 'বনলতা সেন' কী ধরনের সাহিত্যকর্ম?","কবিতা","নাটক","উপন্যাস","প্রবন্ধ",0],
+["কাব্য","জীবনানন্দ দাশের জন্মস্থান কোন জেলা?","বরিশাল","যশোর","নদিয়া","বর্ধমান",0],
+["কাব্য","বিহারীলাল চক্রবর্তীর কাব্যে কোন বৈশিষ্ট্য বিশেষভাবে লক্ষ করা যায়?","গীতিধর্মিতা ও ব্যক্তিগত অনুভূতি","ঐতিহাসিক যুদ্ধবর্ণনা","ব্যঙ্গাত্মক নাট্যরীতি","বৈজ্ঞানিক আলোচনা",0],
+["নাটক","'একেই কি বলে সভ্যতা' নাটকটি কার রচনা?","মাইকেল মধুসূদন দত্ত","দীনবন্ধু মিত্র","গিরিশচন্দ্র ঘোষ","দ্বিজেন্দ্রলাল রায়",0],
+["নাটক","'বুড়ো শালিকের ঘাড়ে রোঁ' কার লেখা?","মাইকেল মধুসূদন দত্ত","রবীন্দ্রনাথ ঠাকুর","দীনবন্ধু মিত্র","গিরিশচন্দ্র ঘোষ",0],
+["নাটক","'সধবার একাদশী' নাটকের রচয়িতা কে?","দীনবন্ধু মিত্র","মধুসূদন দত্ত","দ্বিজেন্দ্রলাল রায়","গিরিশচন্দ্র ঘোষ",0],
+["নাটক","গিরিশচন্দ্র ঘোষের সঙ্গে কোন নাট্যশালার ইতিহাস বিশেষভাবে যুক্ত?","স্টার থিয়েটার","ন্যাশনাল লাইব্রেরি","ফোর্ট উইলিয়াম কলেজ","হিন্দু কলেজ",0],
+["নাটক","দ্বিজেন্দ্রলাল রায়ের 'চন্দ্রগুপ্ত' কোন ধরনের নাটক?","ঐতিহাসিক নাটক","পৌরাণিক নাটক","সামাজিক প্রহসন","একাঙ্ক নাটক",0],
+["উপন্যাস","'কপালকুণ্ডলা' উপন্যাসের রচয়িতা কে?","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","তারাশঙ্কর বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'রাজসিংহ' উপন্যাসের রচয়িতা কে?","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়",0],
+["উপন্যাস","'গোরা' উপন্যাসের রচয়িতা কে?","রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'ঘরে বাইরে' উপন্যাসের লেখক কে?","রবীন্দ্রনাথ ঠাকুর","মানিক বন্দ্যোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়","বঙ্কিমচন্দ্র",0],
+["উপন্যাস","'শ্রীকান্ত' উপন্যাসের রচয়িতা কে?","শরৎচন্দ্র চট্টোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","বিভূতিভূষণ বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'চরিত্রহীন' উপন্যাসটি কার লেখা?","শরৎচন্দ্র চট্টোপাধ্যায়","বঙ্কিমচন্দ্র চট্টোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়",0],
+["উপন্যাস","'আরণ্যক' উপন্যাসের রচয়িতা কে?","বিভূতিভূষণ বন্দ্যোপাধ্যায়","শরৎচন্দ্র চট্টোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র",0],
+["উপন্যাস","'ইছামতী' উপন্যাসের রচয়িতা কে?","বিভূতিভূষণ বন্দ্যোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়","শরৎচন্দ্র",0],
+["উপন্যাস","'হাঁসুলী বাঁকের উপকথা' কার রচনা?","তারাশঙ্কর বন্দ্যোপাধ্যায়","মানিক বন্দ্যোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর",0],
+["উপন্যাস","'কবি' উপন্যাসের রচয়িতা কে?","তারাশঙ্কর বন্দ্যোপাধ্যায়","বঙ্কিমচন্দ্র","শরৎচন্দ্র","বিভূতিভূষণ",0],
+["উপন্যাস","'দিবারাত্রির কাব্য' কার লেখা?","মানিক বন্দ্যোপাধ্যায়","তারাশঙ্কর বন্দ্যোপাধ্যায়","রবীন্দ্রনাথ ঠাকুর","শরৎচন্দ্র",0],
+["উপন্যাস","'পুতুলনাচের ইতিকথা' উপন্যাসের লেখক কে?","মানিক বন্দ্যোপাধ্যায়","বিভূতিভূষণ বন্দ্যোপাধ্যায়","বঙ্কিমচন্দ্র","তারাশঙ্কর",0],
+["ছোটগল্প","রবীন্দ্রনাথ ঠাকুরের 'কাবুলিওয়ালা' কোন সাহিত্যরূপ?","ছোটগল্প","উপন্যাস","নাটক","প্রবন্ধ",0],
+["ছোটগল্প","রবীন্দ্রনাথের 'পোস্টমাস্টার' গল্পের প্রধান পটভূমি কী?","গ্রামবাংলা","রাজপ্রাসাদ","সমুদ্রযাত্রা","যুদ্ধক্ষেত্র",0],
+["ছোটগল্প","পরশুরামের প্রকৃত নাম কী?","রাজশেখর বসু","বলাইচাঁদ মুখোপাধ্যায়","প্রেমেন্দ্র মিত্র","সুধীন্দ্রনাথ দত্ত",0],
+["ছোটগল্প","বনফুলের প্রকৃত নাম কী?","বলাইচাঁদ মুখোপাধ্যায়","রাজশেখর বসু","প্রেমেন্দ্র মিত্র","বুদ্ধদেব বসু",0],
+["ছোটগল্প","প্রেমেন্দ্র মিত্রের সাহিত্যচর্চার একটি পরিচিত ক্ষেত্র কোনটি?","ছোটগল্প","শুধু প্রাচীন মহাকাব্য","শুধু সংস্কৃত ব্যাকরণ","শুধু ঐতিহাসিক নাটক",0],
+["ছোটগল্প","বাংলা ছোটগল্পের অন্যতম প্রধান পথিকৃৎ হিসেবে কাকে গণ্য করা হয়?","রবীন্দ্রনাথ ঠাকুর","দ্বিজেন্দ্রলাল রায়","ঈশ্বরচন্দ্র গুপ্ত","গিরিশচন্দ্র ঘোষ",0]
+];
+let questions=[],answers=[],index=0,submitted=false;
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function showTopics(){document.getElementById('topics').classList.toggle('hidden')}
+function startExam(){questions=shuffle(bank.map((q,i)=>({id:i,cat:q[0],q:q[1],opts:shuffle(q.slice(2,6).map((v,j)=>({text:v,correct:j===q[6]})))})));answers=Array(questions.length).fill(null);index=0;submitted=false;document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');render();}
+function render(){
+ let q=questions[index], picked=answers[index];
+ document.getElementById('counter').textContent=`প্রশ্ন ${bn(index+1)} / ${bn(questions.length)}`;
+ document.getElementById('category').textContent=q.cat;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('progress').style.width=((index+1)/questions.length*100)+'%';
+ let box=document.getElementById('options');box.innerHTML='';
+ q.opts.forEach((o,j)=>{
+  let b=document.createElement('button');
+  let cls='option';
+  if(picked!==null){
+   if(o.correct) cls+=' correct';
+   else if(picked===j) cls+=' wrong';
+  }
+  b.className=cls;b.disabled=picked!==null;
+  b.innerHTML=`<span class="letter">${'ABCD'[j]}</span><span></span>`;
+  b.querySelector('span:last-child').textContent=o.text;
+  if(picked===null)b.onclick=()=>{answers[index]=j;render()};
+  box.appendChild(b);
+ });
+ let feedback=document.getElementById('feedback');
+ if(picked===null){feedback.className='feedback hidden';feedback.textContent='';}
+ else{
+  let isRight=q.opts[picked].correct;
+  feedback.className='feedback '+(isRight?'right':'wrong');
+  feedback.textContent=isRight?'✓ সঠিক উত্তর! খুব ভালো।':'✕ ভুল উত্তর। সঠিক উত্তর: '+q.opts.find(o=>o.correct).text;
+ }
+ document.getElementById('prevBtn').disabled=index===0;
+ document.getElementById('nextBtn').disabled=index===questions.length-1;
+ let nav=document.getElementById('navgrid');nav.innerHTML='';
+ questions.forEach((_,i)=>{
+  let b=document.createElement('button');
+  b.className='navbtn'+(answers[i]!==null?' done':'')+(i===index?' current':'');
+  b.textContent=bn(i+1);b.title='প্রশ্ন '+bn(i+1);
+  b.onclick=()=>{index=i;render()};nav.appendChild(b)
+ });
+}
+function move(d){index=Math.max(0,Math.min(questions.length-1,index+d));render()}
+function finishExam(){if(submitted)return;if(!confirm('আপনি কি পরীক্ষা জমা দিতে চান?'))return;submitted=true;let c=0,w=0,u=0;questions.forEach((q,i)=>{if(answers[i]===null)u++;else if(q.opts[answers[i]].correct)c++;else w++});document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('score').textContent=`${bn(c)} / ${bn(questions.length)}`;document.getElementById('correct').textContent=bn(c);document.getElementById('wrong').textContent=bn(w);document.getElementById('unanswered').textContent=bn(u);document.getElementById('remark').textContent=c>=Math.ceil(questions.length*.8)?'অসাধারণ প্রস্তুতি!':c>=Math.ceil(questions.length*.6)?'ভালো হয়েছে, আরও অনুশীলন করুন।':c>=Math.ceil(questions.length*.4)?'আরও পড়াশোনা ও অনুশীলন দরকার।':'সিলেবাসের বিষয়গুলি আবার পড়ে অনুশীলন করুন।';buildReview()}
+function buildReview(){let r=document.getElementById('reviewList');r.innerHTML='';questions.forEach((q,i)=>{let correct=q.opts.find(o=>o.correct).text;let chosen=answers[i]===null?'উত্তর দেওয়া হয়নি':q.opts[answers[i]].text;let ok=answers[i]!==null&&q.opts[answers[i]].correct;let d=document.createElement('div');d.className='reviewitem';let h=document.createElement('div');h.innerHTML=`<b>${bn(i+1)}. ${q.q}</b> <span class="tag ${ok?'good':'bad'}">${ok?'সঠিক':'ভুল / ফাঁকা'}</span>`;let p1=document.createElement('p');p1.textContent='আপনার উত্তর: '+chosen;let p2=document.createElement('p');p2.textContent='সঠিক উত্তর: '+correct;p2.style.color='var(--green)';d.append(h,p1,p2);r.appendChild(d)})}
+function toggleReview(){document.getElementById('review').classList.toggle('hidden')}
+function restartExam(){startExam()}
+function goHome(){document.getElementById('result').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
+document.getElementById('totalCount').textContent=bn(bank.length);
+</script>
+</body></html>
