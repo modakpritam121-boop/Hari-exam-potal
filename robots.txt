@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://modakpritam121-boop.github.io/Hari-exam-potal/sitemap.xml

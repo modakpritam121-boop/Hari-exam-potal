@@ -4,7 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b3f">
-<title>HARI EXAM PORTAL</title>
+<meta name="description" content="HARI EXAM PORTAL — বাংলা বিষয়ের MCQ মক টেস্ট ও অনুশীলন। শিক্ষার্থীরা নাম, রোল ও কলেজ/স্কুলের তথ্য দিয়ে অনলাইনে পরীক্ষা দিতে এবং ফলাফল দেখতে পারবেন।">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://modakpritam121-boop.github.io/Hari-exam-potal/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bn_IN">
+<meta property="og:site_name" content="HARI EXAM PORTAL">
+<meta property="og:title" content="HARI EXAM PORTAL | বাংলা MCQ মক টেস্ট">
+<meta property="og:description" content="বাংলা বিষয়ের অনলাইন MCQ অনুশীলন ও মক টেস্ট দিন।">
+<meta property="og:url" content="https://modakpritam121-boop.github.io/Hari-exam-potal/">
+<meta name="twitter:card" content="summary">
+<title>HARI EXAM PORTAL | বাংলা MCQ মক টেস্ট</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "HARI EXAM PORTAL",
+  "url": "https://modakpritam121-boop.github.io/Hari-exam-potal/",
+  "inLanguage": "bn-IN",
+  "description": "বাংলা বিষয়ের MCQ মক টেস্ট ও অনুশীলনের ওয়েবসাইট।"
+}
+</script>
 <style>
 :root{--navy:#101b3f;--blue:#3157d5;--ink:#17213b;--muted:#68738c;--line:#e4e9f3;--bg:#f3f6fc;--green:#168653;--red:#c53b4b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali","Nirmala UI",sans-serif}
@@ -21,6 +41,8 @@ button{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:70
 button:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.secondary{background:#edf1fb;color:#243b83}.ghost{background:white;border:1px solid var(--line);color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:12px;color:var(--muted);margin-top:12px}
 .hidden{display:none!important}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.student-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0;padding:17px;background:#f6f8fd;border:1px solid var(--line);border-radius:15px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;font-weight:750;color:var(--ink)}.field input{width:100%;min-height:46px;border:1px solid #d8dfed;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none}.field input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3157d51a}.field input[readonly]{background:#edf1fb;color:#243b83;font-weight:750}.student-details{background:#f5f7fc;border:1px solid var(--line);border-radius:13px;padding:14px;margin:14px 0}.student-details p{margin:5px 0;color:var(--ink)}.form-error{color:var(--red);font-size:13px;margin:8px 0 0}
+@media(max-width:600px){.student-form{grid-template-columns:1fr}}
 .timer{font-weight:800;color:#9b4a00;background:#fff3df;padding:8px 12px;border-radius:10px}
 .progress{height:8px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:14px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#3157d5,#6e8bff);transition:width .2s}
 .qmeta{color:var(--muted);font-size:13px}.question{font-size:19px;font-weight:750;line-height:1.6;margin:16px 0}
@@ -71,6 +93,14 @@ footer{text-align:center;color:#8791a7;font-size:12px;padding:8px 0 25px}
 <div class="stat"><b>১ নম্বর</b><span>প্রতি প্রশ্ন</span></div>
 </div>
 <p><b>পরীক্ষার নিয়ম:</b> প্রতিটি প্রশ্নের একটি সঠিক উত্তর নির্বাচন করুন। কোনো প্রশ্ন ফাঁকা রাখতে পারেন। এখানে কোনো টাইমার বা সময়সীমা নেই। নতুনবার পরীক্ষা শুরু করলে প্রশ্নের ক্রম ও বিকল্পের ক্রম নতুনভাবে সাজানো হবে।</p>
+<h3 style="margin:20px 0 8px">শিক্ষার্থীর তথ্য</h3>
+<div class="student-form">
+ <div class="field"><label for="studentName">শিক্ষার্থীর নাম *</label><input id="studentName" type="text" placeholder="আপনার পুরো নাম লিখুন" autocomplete="name" required></div>
+ <div class="field"><label for="studentRoll">রোল নম্বর *</label><input id="studentRoll" type="text" placeholder="আপনার রোল নম্বর লিখুন" required></div>
+ <div class="field"><label for="studentSubject">বিষয়</label><input id="studentSubject" type="text" value="বাংলা" readonly></div>
+ <div class="field"><label for="institutionName">কলেজ / স্কুলের নাম *</label><input id="institutionName" type="text" placeholder="কলেজ বা স্কুলের নাম লিখুন" required></div>
+</div>
+<div id="formError" class="form-error hidden" role="alert">পরীক্ষা শুরু করার আগে নাম, রোল নম্বর এবং কলেজ / স্কুলের নাম পূরণ করুন।</div>
 <div class="actions"><button class="primary" onclick="startExam()">পরীক্ষা শুরু করুন</button><button class="secondary" onclick="showTopics()">সিলেবাস দেখুন</button></div>
 <div id="topics" class="note hidden">গদ্য/প্রবন্ধ • কাব্য • নাটক • উপন্যাস • ছোটগল্প। প্রশ্নগুলি সিলেবাসে উল্লিখিত লেখক ও সাহিত্যবিষয়ক সাধারণ তথ্যের ভিত্তিতে অনুশীলনের জন্য তৈরি।</div>
 <div class="note">এটি অনুশীলনী মক টেস্ট; বিশ্ববিদ্যালয়ের অফিসিয়াল প্রশ্নপত্র নয়।</div>
@@ -92,7 +122,7 @@ footer{text-align:center;color:#8791a7;font-size:12px;padding:8px 0 25px}
 </section>
 
 <section id="result" class="panel hidden">
-<h2>আপনার পরীক্ষার ফলাফল</h2><div class="resultnum" id="score">০ / ৫০</div>
+<h2>আপনার পরীক্ষার ফলাফল</h2><div id="studentResult" class="student-details"></div><div class="resultnum" id="score">০ / ৫০</div>
 <div id="remark" class="qmeta"></div>
 <div class="resultgrid">
 <div class="resultbox"><b id="correct">০</b><span>সঠিক</span></div>
@@ -200,7 +230,16 @@ let questions=[],answers=[],index=0,submitted=false;
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function showTopics(){document.getElementById('topics').classList.toggle('hidden')}
-function startExam(){questions=shuffle(bank.map((q,i)=>({id:i,cat:q[0],q:q[1],opts:shuffle(q.slice(2,6).map((v,j)=>({text:v,correct:j===q[6]})))})));answers=Array(questions.length).fill(null);index=0;submitted=false;document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');render();}
+let studentInfo={name:'',roll:'',subject:'বাংলা',institution:''};
+function startExam(){
+ const name=document.getElementById('studentName').value.trim();
+ const roll=document.getElementById('studentRoll').value.trim();
+ const institution=document.getElementById('institutionName').value.trim();
+ const error=document.getElementById('formError');
+ if(!name||!roll||!institution){error.classList.remove('hidden');if(!name)document.getElementById('studentName').focus();else if(!roll)document.getElementById('studentRoll').focus();else document.getElementById('institutionName').focus();return;}
+ error.classList.add('hidden');studentInfo={name,roll,subject:'বাংলা',institution};
+ questions=shuffle(bank.map((q,i)=>({id:i,cat:q[0],q:q[1],opts:shuffle(q.slice(2,6).map((v,j)=>({text:v,correct:j===q[6]})))})));answers=Array(questions.length).fill(null);index=0;submitted=false;document.getElementById('home').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');render();
+}
 function render(){
  let q=questions[index], picked=answers[index];
  document.getElementById('counter').textContent=`প্রশ্ন ${bn(index+1)} / ${bn(questions.length)}`;
@@ -239,7 +278,7 @@ function render(){
  });
 }
 function move(d){index=Math.max(0,Math.min(questions.length-1,index+d));render()}
-function finishExam(){if(submitted)return;if(!confirm('আপনি কি পরীক্ষা জমা দিতে চান?'))return;submitted=true;let c=0,w=0,u=0;questions.forEach((q,i)=>{if(answers[i]===null)u++;else if(q.opts[answers[i]].correct)c++;else w++});document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('score').textContent=`${bn(c)} / ${bn(questions.length)}`;document.getElementById('correct').textContent=bn(c);document.getElementById('wrong').textContent=bn(w);document.getElementById('unanswered').textContent=bn(u);document.getElementById('remark').textContent=c>=Math.ceil(questions.length*.8)?'অসাধারণ প্রস্তুতি!':c>=Math.ceil(questions.length*.6)?'ভালো হয়েছে, আরও অনুশীলন করুন।':c>=Math.ceil(questions.length*.4)?'আরও পড়াশোনা ও অনুশীলন দরকার।':'সিলেবাসের বিষয়গুলি আবার পড়ে অনুশীলন করুন।';buildReview()}
+function finishExam(){if(submitted)return;if(!confirm('আপনি কি পরীক্ষা জমা দিতে চান?'))return;submitted=true;let c=0,w=0,u=0;questions.forEach((q,i)=>{if(answers[i]===null)u++;else if(q.opts[answers[i]].correct)c++;else w++});document.getElementById('exam').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('studentResult').innerHTML='';[['নাম',studentInfo.name],['রোল',studentInfo.roll],['বিষয়',studentInfo.subject],['প্রতিষ্ঠান',studentInfo.institution]].forEach(([label,value])=>{let p=document.createElement('p');let b=document.createElement('b');b.textContent=label+': ';p.appendChild(b);p.appendChild(document.createTextNode(value));document.getElementById('studentResult').appendChild(p)});document.getElementById('score').textContent=`${bn(c)} / ${bn(questions.length)}`;document.getElementById('correct').textContent=bn(c);document.getElementById('wrong').textContent=bn(w);document.getElementById('unanswered').textContent=bn(u);document.getElementById('remark').textContent=c>=Math.ceil(questions.length*.8)?'অসাধারণ প্রস্তুতি!':c>=Math.ceil(questions.length*.6)?'ভালো হয়েছে, আরও অনুশীলন করুন।':c>=Math.ceil(questions.length*.4)?'আরও পড়াশোনা ও অনুশীলন দরকার।':'সিলেবাসের বিষয়গুলি আবার পড়ে অনুশীলন করুন।';buildReview()}
 function buildReview(){let r=document.getElementById('reviewList');r.innerHTML='';questions.forEach((q,i)=>{let correct=q.opts.find(o=>o.correct).text;let chosen=answers[i]===null?'উত্তর দেওয়া হয়নি':q.opts[answers[i]].text;let ok=answers[i]!==null&&q.opts[answers[i]].correct;let d=document.createElement('div');d.className='reviewitem';let h=document.createElement('div');h.innerHTML=`<b>${bn(i+1)}. ${q.q}</b> <span class="tag ${ok?'good':'bad'}">${ok?'সঠিক':'ভুল / ফাঁকা'}</span>`;let p1=document.createElement('p');p1.textContent='আপনার উত্তর: '+chosen;let p2=document.createElement('p');p2.textContent='সঠিক উত্তর: '+correct;p2.style.color='var(--green)';d.append(h,p1,p2);r.appendChild(d)})}
 function toggleReview(){document.getElementById('review').classList.toggle('hidden')}
 function restartExam(){startExam()}
